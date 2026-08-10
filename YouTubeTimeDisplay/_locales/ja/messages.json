@@ -1,0 +1,41 @@
+{
+  "extName": {
+    "message": "YouTubeTimeDisplay"
+  },
+  "extDescription": {
+    "message": "YouTubeの再生時間を常時表示するよ。位置変更やLIVEにも対応。"
+  },
+  "menuTitle": {
+    "message": "表示位置"
+  },
+  "liveLabel": {
+    "message": "LIVE"
+  },
+  "posTopLeft": {
+    "message": "左上"
+  },
+  "posTopCenter": {
+    "message": "上中央"
+  },
+  "posTopRight": {
+    "message": "右上"
+  },
+  "posLeftCenter": {
+    "message": "左中央"
+  },
+  "posRightCenter": {
+    "message": "右中央"
+  },
+  "posBottomLeft": {
+    "message": "左下"
+  },
+  "posBottomCenter": {
+    "message": "下中央"
+  },
+  "posBottomRight": {
+    "message": "右下"
+  },
+  "posOutside": {
+    "message": "画面外"
+  }
+}

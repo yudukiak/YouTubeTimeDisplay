@@ -1,0 +1,41 @@
+{
+  "extName": {
+    "message": "YouTubeTimeDisplay"
+  },
+  "extDescription": {
+    "message": "Always show YouTube playback time. Supports position changes and LIVE."
+  },
+  "menuTitle": {
+    "message": "Display position"
+  },
+  "liveLabel": {
+    "message": "LIVE"
+  },
+  "posTopLeft": {
+    "message": "Top left"
+  },
+  "posTopCenter": {
+    "message": "Top center"
+  },
+  "posTopRight": {
+    "message": "Top right"
+  },
+  "posLeftCenter": {
+    "message": "Left center"
+  },
+  "posRightCenter": {
+    "message": "Right center"
+  },
+  "posBottomLeft": {
+    "message": "Bottom left"
+  },
+  "posBottomCenter": {
+    "message": "Bottom center"
+  },
+  "posBottomRight": {
+    "message": "Bottom right"
+  },
+  "posOutside": {
+    "message": "Outside player"
+  }
+}

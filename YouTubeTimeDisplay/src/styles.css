@@ -1,0 +1,294 @@
+:root {
+  --ydk-time-display-primary-rgb: 255, 255, 255;
+  --ydk-time-display-secondary-rgb: 0, 0, 0;
+}
+
+/* デスクトップ */
+:root[dark],
+/* モバイル */
+:root[darker-dark-theme] {
+  --ydk-time-display-primary-rgb: 0, 0, 0;
+  --ydk-time-display-secondary-rgb: 255, 255, 255;
+}
+
+#ydk-title-slot {
+  display: flex;
+  gap: 0.6em;
+  justify-content: flex-end;
+  margin-top: 1em;
+  position: relative;
+  width: 100%;
+}
+
+.ydk-time-display-host {
+  position: relative;
+}
+
+.ydk-time-display {
+  align-items: center;
+  background-color: rgba(var(--ydk-time-display-primary-rgb), 0.8);
+  border: 1px solid rgba(var(--ydk-time-display-secondary-rgb), 0.3);
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: rgba(var(--ydk-time-display-secondary-rgb), 1);
+  cursor: default;
+  display: flex;
+  font-family:
+    "SFMono-Regular",
+    "Menlo",
+    "Consolas",
+    "Liberation Mono",
+    "Courier New",
+    monospace;
+  height: 24px;
+  padding: 2px 6px;
+  position: absolute;
+  text-align: center;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 60;
+
+  &.ydk-time-display--top-left {
+    left: 10px;
+    top: 10px;
+  }
+
+  &.ydk-time-display--top-center {
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+  }
+
+  &.ydk-time-display--top-right {
+    right: 10px;
+    top: 10px;
+  }
+
+  &.ydk-time-display--left-center {
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &.ydk-time-display--right-center {
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &.ydk-time-display--bottom-left {
+    bottom: 10px;
+    left: 10px;
+  }
+
+  &.ydk-time-display--bottom-center {
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &.ydk-time-display--bottom-right {
+    bottom: 10px;
+    right: 10px;
+  }
+
+  &.ydk-time-display--outside {
+    background-color: rgba(var(--ydk-time-display-secondary-rgb), 0.1);
+    bottom: auto;
+    left: auto;
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+  }
+}
+
+.ydk-time-menu {
+  background: rgba(var(--ydk-time-display-primary-rgb), 0.98);
+  border: 1px solid rgba(var(--ydk-time-display-secondary-rgb), 0.2);
+  border-radius: 8px;
+  box-shadow:
+    0 10px 15px -3px rgba(var(--ydk-time-display-secondary-rgb), 0.2),
+    0 4px 6px -4px rgba(var(--ydk-time-display-secondary-rgb), 0.15);
+  box-sizing: border-box;
+  color: rgba(var(--ydk-time-display-secondary-rgb), 1);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 13px;
+  left: var(--menu-x);
+  padding: 8px;
+  position: fixed;
+  top: var(--menu-y);
+  user-select: none;
+  width: 200px;
+  z-index: 2147483647;
+
+  .ydk-time-menu__title {
+    color: rgba(var(--ydk-time-display-secondary-rgb), 0.55);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 2px 8px;
+  }
+
+  .ydk-time-menu__grid {
+    aspect-ratio: 16 / 9;
+    background: rgba(var(--ydk-time-display-secondary-rgb), 0.06);
+    border: 1px solid rgba(var(--ydk-time-display-secondary-rgb), 0.25);
+    border-radius: 6px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .ydk-time-menu__cell {
+    border-bottom: 1px solid rgba(var(--ydk-time-display-secondary-rgb), 0.15);
+    border-right: 1px solid rgba(var(--ydk-time-display-secondary-rgb), 0.15);
+    min-height: 0;
+    min-width: 0;
+    position: relative;
+
+    &:nth-child(3n) {
+      border-right: 0;
+    }
+
+    &:nth-child(n + 7) {
+      border-bottom: 0;
+    }
+  }
+
+  .ydk-time-menu__cell--empty {
+    background: rgba(var(--ydk-time-display-secondary-rgb), 0.04);
+  }
+
+  .ydk-time-menu__radio {
+    border: 0;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+
+    &:focus-visible + .ydk-time-menu__position {
+      outline: 2px solid rgba(var(--ydk-time-display-secondary-rgb), 0.45);
+      outline-offset: -3px;
+    }
+
+    &:checked + .ydk-time-menu__position {
+      background: rgba(var(--ydk-time-display-secondary-rgb), 0.18);
+      color: rgba(var(--ydk-time-display-secondary-rgb), 1);
+
+      &::after {
+        border: 1px solid rgba(var(--ydk-time-display-secondary-rgb), 0.45);
+        border-radius: 3px;
+        content: "";
+        inset: 3px;
+        pointer-events: none;
+        position: absolute;
+      }
+    }
+  }
+
+  .ydk-time-menu__position {
+    background: transparent;
+    box-sizing: border-box;
+    color: rgba(var(--ydk-time-display-secondary-rgb), 0.55);
+    cursor: pointer;
+    display: block;
+    inset: 0;
+    position: absolute;
+    transition:
+      background 80ms ease,
+      color 80ms ease;
+
+    &:hover {
+      background: rgba(var(--ydk-time-display-secondary-rgb), 0.12);
+      color: rgba(var(--ydk-time-display-secondary-rgb), 1);
+    }
+
+    .ydk-time-menu__marker {
+      background: currentColor;
+      border-radius: 2px;
+      height: 6px;
+      pointer-events: none;
+      position: absolute;
+      width: 16px;
+    }
+
+    &[data-position="top-left"] .ydk-time-menu__marker {
+      left: 6px;
+      top: 6px;
+    }
+
+    &[data-position="top-center"] .ydk-time-menu__marker {
+      left: 50%;
+      top: 6px;
+      transform: translateX(-50%);
+    }
+
+    &[data-position="top-right"] .ydk-time-menu__marker {
+      right: 6px;
+      top: 6px;
+    }
+
+    &[data-position="left-center"] .ydk-time-menu__marker {
+      left: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    &[data-position="right-center"] .ydk-time-menu__marker {
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    &[data-position="bottom-left"] .ydk-time-menu__marker {
+      bottom: 6px;
+      left: 6px;
+    }
+
+    &[data-position="bottom-center"] .ydk-time-menu__marker {
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    &[data-position="bottom-right"] .ydk-time-menu__marker {
+      bottom: 6px;
+      right: 6px;
+    }
+
+    &[data-position="outside"] .ydk-time-menu__marker {
+      bottom: 6px;
+      right: 6px;
+    }
+  }
+
+  .ydk-time-menu__outside-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 6px;
+    width: 100%;
+  }
+
+  .ydk-time-menu__outside-cell {
+    /* 3×3グリッド内の1セルと同じ縦横比（全体16:9 → 1セルも16:9） */
+    aspect-ratio: 16 / 9;
+    background: rgba(var(--ydk-time-display-secondary-rgb), 0.06);
+    border: 1px solid rgba(var(--ydk-time-display-secondary-rgb), 0.25);
+    border-radius: 6px;
+    grid-column: 3;
+    overflow: hidden;
+    position: relative;
+  }
+}
