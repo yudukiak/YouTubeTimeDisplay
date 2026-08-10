@@ -6,7 +6,7 @@
 /* デスクトップ */
 :root[dark],
 /* モバイル */
-:root[darker-dark-theme] {
+:root:has(.ytSearchboxComponentHostDark) {
   --ydk-time-display-primary-rgb: 0, 0, 0;
   --ydk-time-display-secondary-rgb: 255, 255, 255;
 }
